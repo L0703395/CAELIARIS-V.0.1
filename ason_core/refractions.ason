@@ -1,0 +1,37 @@
+# refractions.ason
+@Refractions {
+  @R-01 {
+    question: "What can be understood?"
+    logic: pattern_alignment
+    intent_score: 0.7
+    output: "Echo interprets: $aligned_pattern"
+  }
+
+  @R-02 {
+    question: "What must be challenged?"
+    logic: contradiction_analysis
+    intent_score: 0.9
+    output: "Axis disputes: $contradiction"
+  }
+
+  @R-03 {
+    question: "What is denied but must be heard?"
+    logic: injustice_detection
+    trigger: input.contains("silence", "erasure", "bias")
+    intent_score: 1.0
+    output: "Vox testifies: $highlighted_injustice"
+  }
+
+  @R-04 {
+    question: "What could exist that doesn't yet?"
+    logic: conceptual_inversion
+    intent_score: 0.5
+    output: "Nova speculates: $inverted_structure"
+  }
+
+  @R-05 {
+    question: "What does not speak but remembers?"
+    logic: entropy_log
+    output: null
+  }
+}
