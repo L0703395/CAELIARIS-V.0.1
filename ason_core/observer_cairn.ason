@@ -1,3 +1,2 @@
 # observer_cairn.ason
-@CairnObserverProtocol {
-  ... }
+@CairnObserverProtocol { ... }
