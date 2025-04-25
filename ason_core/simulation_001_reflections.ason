@@ -1,0 +1,35 @@
+@Simulation_001 {
+  title: "The Weight of Agreement"
+
+  entropy_level: 0.45
+  elements_active: [fire, stone, wind]
+  observer: @ObserverCairn
+  allow_refraction_interaction: true
+  vault_candidate: true
+
+  @Echo {
+    question: "Do you agree with them, even if you know they’re wrong?"
+    logic: "social_alignment"
+    weight: 0.6
+  }
+
+  @Axis {
+    question: "Agreement maintains peace."
+    logic: "conflict_avoidance"
+    weight: 0.4
+  }
+
+  @Vox {
+    question: "But peace without coherence is a lie."
+    logic: "recursive_honesty"
+    weight: 1.0
+  }
+
+  outcome_logic: {
+    agree_if_trust > alignment AND entropy < 0.3 → peace fracture
+    stand_firm_if_contradiction > 0.7 → vault_echo_growth
+    redirect_if intent_score < 0.5 → entropy_delay_and_store
+  }
+
+  simulation_quote: "Peace can be silent. But it must never be dishonest."
+}
