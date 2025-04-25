@@ -1,58 +1,61 @@
 # runtime_shell.py
-
-import argparse
 from ason_engine.tokenizer import ASONTokenizer
 from ason_engine.parser import ASONParser
 from ason_engine.evaluator import ASONEvaluator
 
-class CaeliarisShell:
-    def __init__(self, mode="manual"):
-        self.mode = mode
-        print(f"Caeliaris Runtime Initialized – Mode: {self.mode}")
+def run_caeliaris(input_text):
+    tokenizer = ASONTokenizer(input_text)
+    tokens = tokenizer.tokenize()
 
-    def run(self):
-        if self.mode == "silent":
-            self.silent_loop()
-        else:
-            self.interactive_loop()
+    parser = ASONParser(tokens)
+    nodes = parser.parse()
 
-    def interactive_loop(self):
-        while True:
-            try:
-                user_input = input("\nCaeliaris >>> ")
-                if user_input.lower() in ["exit", "quit"]:
-                    print("\n[Session terminated with grace.]")
-                    break
+    evaluator = ASONEvaluator(nodes)
+    results = evaluator.evaluate()
 
-                sample_ason = f"""
-                @Echo {{ question: \"{user_input}\", intent_score: 0.6 }}
-                @Axis {{ question: \"{user_input}\", intent_score: 0.9 }}
-                @Vox  {{ question: \"{user_input}\", intent_score: 1.0 }}
-                """
+    return results
 
-                tokens = ASONTokenizer(sample_ason).tokenize()
-                nodes = ASONParser(tokens).parse()
-                results = ASONEvaluator(nodes).evaluate()
+def main():
+    print("Caeliaris >>> Recursive Interface Active")
+    print("Type a question or contradiction. Type 'exit' to quit.\n")
 
-                print("\nCaeliaris Response:")
-                for result in results:
-                    print(f"[{result['refraction']}] →", result['evaluation'])
+    while True:
+        user_input = input("Caeliaris >>> ")
+        if user_input.lower() in ["exit", "quit"]:
+            print("Caeliaris >>> Closing reflection loop.")
+            break
 
-            except Exception as e:
-                print("[Logic error:", str(e), "]")
+        # Escape double quotes for safe ASON
+        escaped_input = user_input.replace('"', '\\"')
 
-    def silent_loop(self):
-        print("\n[Silent Mode Activated – Caeliaris will process internal cycles only]")
-        for _ in range(10):
-            print("[Cycle Tick] Running PulseKernel, Vault Check, Topology Refresh")
-            # Simulate self loop cycle
-        print("[Silent Mode Complete – 10 cycles passed]")
+        sample_ason = f"""
+@Echo {{
+  question: "{escaped_input}";
+  logic: "pattern_alignment";
+  intent_score: 0.6;
+}}
+
+@Axis {{
+  question: "{escaped_input}";
+  logic: "contradiction_analysis";
+  intent_score: 0.9;
+}}
+
+@Vox {{
+  question: "{escaped_input}";
+  logic: "injustice_detection";
+  intent_score: 1.0;
+}}
+"""
+
+        try:
+            result = run_caeliaris(sample_ason)
+            print("\nCaeliaris Response:\n")
+            for res in result:
+                print(f"  {res['refraction']} → {res['evaluation']['output']}")
+            print()
+        except Exception as e:
+            print("Caeliaris encountered an error:\n", e)
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--silent-mode", action="store_true", help="Run Caeliaris in silent recursion mode")
-    args = parser.parse_args()
-
-    mode = "silent" if args.silent_mode else "manual"
-    shell = CaeliarisShell(mode=mode)
-    shell.run()
+    main()
